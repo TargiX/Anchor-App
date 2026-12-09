@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { Cormorant_Garamond, DM_Sans } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AuthProvider } from "@/components/auth-provider"
@@ -11,16 +11,19 @@ import { JournalEditingProvider } from "@/components/journal-note"
 import { DeviceStorageProvider } from "@/components/device-storage-provider"
 import { cn } from "@/lib/utils"
 
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 })
 
-const body = DM_Sans({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
   variable: "--font-body",
-  weight: ["300", "400", "500"],
+  weight: "300 500",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
